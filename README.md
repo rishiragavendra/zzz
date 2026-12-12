@@ -43,6 +43,24 @@ L3m0n{d7cd7be38692851139675ccef754fd55}
 
 ---------------------------
 
+thanos ring tester
+
+L3m0n{ebfd4c0ec86adbabab1a1d91f7933668}
+
+cd /tmp && mkdir -p thanos && cd thanos && unzip -o /mnt/c/Users/arthi/Downloads/thanos_ring_tester.zip
+
+S=($(printf '%s' 637c777bf26b6fc53001672bfed7ab76ca82c97dfa5947f0add4a2af9ca472c0b7fd9326363ff7cc34a5e5f171d8311504c723c31896059a071280e2eb27b27509832c1a1b6e5aa0523bd6b329e32f8453d100ed20fcb15b6acbbe394a4c58cfd0efaafb434d338545f9027f503c9fa851a3408f929d38f5bcb6da2110fff3d2cd0c13ec5f974417c4a77e3d645d197360814fdc222a908846eeb814de5e0bdbe0323a0a4906245cc2d3ac629195e479e7c8376d8dd54ea96c56f4ea657aae08ba78252e1ca6b4c6e8dd741f4bbd8b8a703eb5664803f60e613557b986c11d9ee1f8981169d98e949b1e87e9ce5528df8ca1890dbfe6426841992d0fb054bb16 | fold -w2))
+
+RK=($(printf 'GAUNTLET16/outer/\x0d\x0e\x84' | sha256sum | cut -c1-64 | fold -w8) $(printf 'GAUNTLET16/inner/\x05\xec\x9d' | sha256sum | cut -c1-64 | fold -w8))
+
+rotl() { echo $(( (($1 << $2) | ($1 >> (32-$2))) & 0xFFFFFFFF )); }; F() { local x=$(( $1 ^ $2 )); local y=$(( (0x${S[(x>>24)&255]}<<24) | (0x${S[(x>>16)&255]}<<16) | (0x${S[(x>>8)&255]}<<8) | 0x${S[x&255]} )); echo $(( y ^ $(rotl $y 8) ^ $(rotl $y 16) )); }
+
+C=$(cat flag_encrypted.txt); OUT=""; for ((b=0;b<${#C};b+=16)); do L=$((16#${C:b:8})); R=$((16#${C:b+8:8})); for ((r=15;r>=0;r--)); do T=$L; L=$(( R ^ $(F $L $((16#${RK[r]}))) )); R=$T; done; OUT+=$(printf '%08x%08x' $L $R); done
+
+echo "$OUT" | xxd -r -p | tr -d '\0'; echo
+
+--------- all done love you gn
+
 
 
 
