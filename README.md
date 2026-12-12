@@ -13,7 +13,9 @@ ST=$((H|1)); P=($(seq 0 255)); for ((i=255;i>0;i--)); do ST=$(( (ST*0x19660d+0x3
 S=$(( H ^ 0xa5a5a5a5 )); PR=$(( H & 255 )); for i in {0..38}; do S=$(( (S*0x41c64e6d+0x3039) & M )); k=$(( (S>>17)&255 )); b=${INV[$((0x${D[i]}))]}; r=$(( (i+3)&7 )); b=$(( ((b>>r)|(b<<(8-r)))&255 )); b=$(( ((b^k)-PR)&255 )); printf "\\x$(printf %02x $b)"; PR=$(( ((7*i+0x5b)^b)&255 )); S=$(( S ^ ((b*0x9e3779b1)&M) )); done; echo
 
 echo 'L3m0n{e4b5e30095666cabbb0d7c21aca6cd59}' | /tmp/konami_lock
-
+----------------------------------------------------
+L3m0n{3lysi4_My_TruE_H3rrsch3r} - opening memory gif 
+----------------------------------------------------
 
 Vandallooo00000r T-37 🐯
 500 TRP
