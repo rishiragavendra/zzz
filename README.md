@@ -14,6 +14,16 @@ Offline analysis: everything you need is in the file. No service to contact.
 
 Flag format: L3m0n{...}
 
+L3m0n{0bfusc4t10n_a1nt_3ncrypt10n}
+
+K=(0x9d 0x4e 0xb7); i=0
+
+for b in $(tail -c +268 "/mnt/c/Users/arthi/Downloads/firmware (1).bin" | xxd -p -c1); do printf "\\x$(printf %02x $(( 0x$b ^ K[i%3] )))"; i=$((i+1)); done > /tmp/config.txt
+
+cat /tmp/config.txt
+
+grep recovery_blob /tmp/config.txt | cut -d= -f2- | base64 -d; echo
+
 -- Challenge by Espilon --
 |
 
