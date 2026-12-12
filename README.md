@@ -1,4 +1,4 @@
-License Validator
+License Validator(crack me)
 468 TRP
 
 by 7hr!5h
