@@ -37,6 +37,12 @@ C=($(sed -n 3p "/mnt/c/Users/arthi/Downloads/ciphertexts (1).txt" | tr -d '\r' |
 for i in "${!C[@]}"; do printf "\\x$(printf %02x $(( 0x${C[i]} ^ 0x${K[i%16]} )))"; done; echo
 
 -------------------------------
+jujutsu tester ( keep as last priority cuz claude took 8 mins to solve ts so this is hard )
+
+L3m0n{d7cd7be38692851139675ccef754fd55}
+
+---------------------------
+
 
 
 
