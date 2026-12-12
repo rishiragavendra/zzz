@@ -16,5 +16,18 @@ echo 'L3m0n{e4b5e30095666cabbb0d7c21aca6cd59}' | /tmp/konami_lock
 ----------------------------------------------------
 L3m0n{3lysi4_My_TruE_H3rrsch3r} - opening memory gif 
 ----------------------------------------------------
+FLYING MORTAR 
+
+L3m0n{6ef8839c88897a74484460fe2e0137cd}
+
+cd /tmp && unzip -o "/mnt/c/Users/arthi/Downloads/FLYING MORTAR.zip"
+
+E=($(xxd -s 0x211 -l 39 -p -c1 "/tmp/FLYING MORTAR/stupa.gb"))
+
+for i in {0..38}; do printf "\\x$(printf %02x $(( 0x${E[i]} ^ ((13*i+0x9e)&255) )))"; done; echo
+
+H=6ef8839c88897a74484460fe2e0137cd; S=0; for ((i=0;i<32;i++)); do S=$((S+16#${H:i:1})); done; echo "$S % 27 = $((S%27))"
+------------------------------------
+
 
 
