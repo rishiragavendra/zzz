@@ -25,6 +25,20 @@ cd /tmp && unzip -o "/mnt/c/Users/arthi/Downloads/FLYING MORTAR.zip"
 E=($(xxd -s 0x211 -l 39 -p -c1 "/tmp/FLYING MORTAR/stupa.gb"))
 
 for i in {0..38}; do printf "\\x$(printf %02x $(( 0x${E[i]} ^ ((13*i+0x9e)&255) )))"; done; echo
+----------------------------------------------
+ciphertexts.txt
+
+L3m0n{f85dbe01d2f6cb42a45c08683987504e}
+
+K=(fc 8e 46 48 c6 c9 84 41 9b 31 fa 74 84 00 27 bc)
+
+C=($(sed -n 3p "/mnt/c/Users/arthi/Downloads/ciphertexts (1).txt" | tr -d '\r' | fold -w2))
+
+for i in "${!C[@]}"; do printf "\\x$(printf %02x $(( 0x${C[i]} ^ 0x${K[i%16]} )))"; done; echo
+
+-------------------------------
+
+
 
 H=6ef8839c88897a74484460fe2e0137cd; S=0; for ((i=0;i<32;i++)); do S=$((S+16#${H:i:1})); done; echo "$S % 27 = $((S%27))"
 ------------------------------------
