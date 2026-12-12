@@ -13,9 +13,13 @@ Flag format: L3m0n{<32 hex digits>}
 L3m0n{ab5578c8cfcf30472a42aa99bcc8cd6d}
 
 steps
+
 mkdir -p ~/oracle && cd ~/oracle
+
 cp "/mnt/c/Users/arthi/Downloads/Oracle (1).zip" .
+
 unzip -o "Oracle (1).zip"
+
 python3 query.py 10 11 5 5 7 8 12 8 12 15 12 15 3 0 4 7 2 10 4 2 10 10 9 9 11 12 12 8 12 13 6 13
 
 how did u come up with python3 query.py 10 11 5 5 7 8 12 8 12 15 12 15 3 0 4 7 2 10 4 2 10 10 9 9 11 12 12 8 12 13 6 13 ?
