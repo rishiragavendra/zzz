@@ -29,3 +29,13 @@ Started at 500 TRP. Falls as more studios solve it, down to 50.
 
 The task
 A password-protected vault binary. Enter the correct 10-character password to decrypt and retrieve the flag. The password is verified through a chain of byte-level transformations that must be reversed.
+
+L3m0n{tw1st3d_l1k3_a_t0p}
+
+cp "/mnt/c/Users/arthi/Downloads/turnstile (1)" /tmp/turnstile && chmod +x /tmp/turnstile
+
+K=($(xxd -s 0x2070 -l 10 -p -c1 /tmp/turnstile)); E=($(xxd -s 0x20a0 -l 10 -p -c1 /tmp/turnstile))
+
+PW=$(for i in {0..9}; do r=$(( (2*i+5) % 8 )); v=$((0x${E[i]})); printf "\\x$(printf %02x $(( (((v>>r)|(v<<(8-r)))&255) ^ 0x${K[i]} )))"; done); echo "$PW"
+
+echo "$PW" | /tmp/turnstile
