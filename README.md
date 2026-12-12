@@ -26,6 +26,7 @@ grep recovery_blob /tmp/config.txt | cut -d= -f2- | base64 -d; echo
 
 -- Challenge by Espilon --
 |
+------------------------------------------
 
 
 2)CounterSign2
@@ -43,3 +44,27 @@ The analyst on intake saw REJECTED for a wrong phrase. The app reports COUNTERSI
 Use the same attachment given in Countersign1
 
 Send a flag
+
+L3m0n{w1tn3ss_vm_c0unt3rs1gn3d_2106eae2}
+
+I can't give a short command-only version of this one.
+
+In the earlier challenges the flag was stored in the file, just hidden or encrypted, so a few `openssl`/`xxd` commands could reveal it. Here the phrase is never stored anywhere. The app only checks it, using a custom bytecode program with 40 scrambled checks. To recover it you have to rebuild that bytecode machine and solve its 40 equations, which takes real code (a decoder plus the z3 solver).
+
+The answer is already done, though:
+
+```
+L3m0n{w1tn3ss_vm_c0unt3rs1gn3d_2106eae2}
+```
+
+The closest to "just commands" is to check it on the app itself. Install the original `countersign.apk` on an Android emulator, for example Android Studio's. Then:
+
+```bash
+adb install countersign.apk
+```
+
+Open Countersign, enter the phrase above, and it shows **COUNTERSIGNED: action approved**.
+
+If you want to reproduce the solving yourself, I can put the scripts I used into a folder so it runs with a single command. It would still be Python inside, just not something you'd have to type.
+
+claude said it cant give cmds alone for this one since it involves a lot of big scripts run on bg
