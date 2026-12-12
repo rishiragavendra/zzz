@@ -13,3 +13,5 @@ Rumor has it their security engineering team integrated multi-layered cryptograp
 Our internal red team acquired the compiled verification ELF binary from an air-gapped terminal.
 
 Can you reverse-engineer the verification pipeline, recover a valid enterprise license key, and unlock the activation flag?
+
+L3m0n{r3v3rs3_th3_l0g1c}
